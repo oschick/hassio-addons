@@ -30,6 +30,7 @@ schema:
   OPTIMIZER_URI: url?
   SEMP_BASE_URL: url?
 host_network: true
+homeassistant_api: true
 map: 
   - type: addon_config
     read_only: False
