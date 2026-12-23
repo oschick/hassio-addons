@@ -1,0 +1,35 @@
+name: Wyoming OpenAI
+version: "0.11.0"
+slug: wyoming_openai
+description: Bridge OpenAI-compatible STT and TTS endpoints to Home Assistant Wyoming
+url: https://github.com/roryeckel/wyoming_openai
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ports:
+  10300/tcp: 10300
+ports_description:
+  10300/tcp: Wyoming protocol port
+discovery:
+  - wyoming
+options:
+  openai_url: "https://api.openai.com/v1"
+  api_key: ""
+  stt_model: "whisper-1"
+  tts_model: "tts-1"
+  tts_voices: "alloy"
+  languages: "de en"
+  tts_response_format: "wav"
+  log_level: "INFO"
+schema:
+  openai_url: url
+  api_key: password
+  stt_model: str
+  tts_model: str
+  tts_voices: str
+  languages: str
+  tts_response_format: list(wav|mp3)
+  log_level: list(DEBUG|INFO|WARNING|ERROR)

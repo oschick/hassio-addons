@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Home Assistant add-on entrypoint for wyoming_openai."""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+OPTIONS_PATH = Path("/data/options.json")
+
+
+def main() -> None:
+    opts = json.loads(OPTIONS_PATH.read_text(encoding="utf-8"))
+    url = str(opts["openai_url"]).strip().rstrip("/")
+    api_key = str(opts["api_key"]).strip()
+    if not api_key:
+        sys.exit("ERROR: api_key option must be set")
+
+    env = os.environ.copy()
+    env.update(
+        {
+            "WYOMING_URI": "tcp://0.0.0.0:10300",
+            "WYOMING_LANGUAGES": str(opts.get("languages", "de en")).strip(),
+            "WYOMING_LOG_LEVEL": str(opts.get("log_level", "INFO")).strip(),
+            "STT_OPENAI_URL": url,
+            "STT_OPENAI_KEY": api_key,
+            "STT_MODELS": str(opts.get("stt_model", "qwen3-asr")).strip(),
+            "TTS_OPENAI_URL": url,
+            "TTS_OPENAI_KEY": api_key,
+            "TTS_STREAMING_MODELS": str(opts.get("tts_model", "qwen3-tts")).strip(),
+            "TTS_VOICES": str(opts.get("tts_voices", "clara marcus")).strip(),
+            "TTS_CONCURRENT_REQUESTS": "1",
+            "TTS_EXTRA_BODY": json.dumps(
+                {"response_format": str(opts.get("tts_response_format", "wav")).strip()}
+            ),
+        }
+    )
+    os.execvpe(sys.executable, [sys.executable, "-m", "wyoming_openai"], env)
+
+
+if __name__ == "__main__":
+    main()
