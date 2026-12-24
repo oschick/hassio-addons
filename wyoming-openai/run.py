@@ -35,6 +35,11 @@ def main() -> None:
             ),
         }
     )
+    stt_prompt = str(opts.get("stt_prompt") or "").strip()
+    if stt_prompt:
+        env["STT_PROMPT"] = stt_prompt
+    if opts.get("stt_temperature") is not None:
+        env["STT_TEMPERATURE"] = str(opts["stt_temperature"])
     os.execvpe(sys.executable, [sys.executable, "-m", "wyoming_openai"], env)
 
 
