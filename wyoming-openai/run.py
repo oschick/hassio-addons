@@ -16,6 +16,8 @@ def main() -> None:
     if not api_key:
         sys.exit("ERROR: api_key option must be set")
 
+    stt_model = str(opts.get("stt_model", "qwen3-asr")).strip()
+    stt_models_env = "STT_REALTIME_MODELS" if opts.get("stt_realtime") else "STT_MODELS"
     env = os.environ.copy()
     env.update(
         {
@@ -24,7 +26,7 @@ def main() -> None:
             "WYOMING_LOG_LEVEL": str(opts.get("log_level", "INFO")).strip(),
             "STT_OPENAI_URL": url,
             "STT_OPENAI_KEY": api_key,
-            "STT_MODELS": str(opts.get("stt_model", "qwen3-asr")).strip(),
+            stt_models_env: stt_model,
             "TTS_OPENAI_URL": url,
             "TTS_OPENAI_KEY": api_key,
             "TTS_STREAMING_MODELS": str(opts.get("tts_model", "qwen3-tts")).strip(),
