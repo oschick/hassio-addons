@@ -1,0 +1,19 @@
+name: Mosquitto (ACL)
+version: "0.1.0"
+slug: mosquitto
+description: Standard Mosquitto broker that enforces a permissions file
+url: https://mosquitto.org
+arch:
+  - amd64
+  - aarch64
+startup: system
+boot: auto
+init: false
+ports:
+  1883/tcp: 1883
+ports_description:
+  1883/tcp: MQTT
+map:
+  - type: app_config
+    read_only: true
+watchdog: tcp://[HOST]:[PORT:1883]
