@@ -1,5 +1,5 @@
 name: Mosquitto (ACL)
-version: "0.1.0"
+version: "0.1.1"
 slug: mosquitto
 description: Standard Mosquitto broker that enforces a permissions file
 url: https://mosquitto.org
